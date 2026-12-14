@@ -45,17 +45,17 @@ savename = 'voxim15';
 % 'SingleSpinEcho' => T2 mapping
 % 'SingleSpinEchoWithFatSat' => Diffusion-weighted image
 % 'MultiEchoSpoiledGradientEcho' => Proton density fat fraction
-sigtype = 'SingleSpinEcho';
+sigtype = 'SpoiledGradientEcho';
 
 % Define sampling trajectory:
 % 'cartesian'
 % 'radial'
 % 'spiral'
-samptraj = 'cartesian';
+samptraj = 'radial';
 
 % Define 3D resolution and FOV
 fov = 420; % field-of-view (mm)
-mtx = 256; % matrix size
+mtx = 128; % matrix size
 npar = 64; % # of partitions
 slthick = 3; % slice thickness (mm)
 nset = 1; % # of sets
@@ -98,6 +98,10 @@ load(respmotion); % respmov
 tframe = floor(tempdur/tempres);
 linv = genresp(respmov,tframe,[SImov APmov LRmov]);
 
+% % Static phantom: no respiratory motion
+% tframe = 1;
+% linv = ones(1,3);
+
 % Convert mesh models to voxels (This step will take mins to hours, depending on the number of time frames)
 xpts = -round((fov/420)*mtx/2)+1:round((fov/420)*mtx/2);
 ypts = -round((fov/420)*mtx/2)+1:round((fov/420)*mtx/2); % x matrix size = y matrix size
@@ -122,11 +126,12 @@ elseif strcmp(samptraj,'radial')
 elseif strcmp(samptraj,'spiral')
     np = np_spiral;
 end
-opts = prepareNUFFT(mtx,np,samptraj,'linear_sorted','fov',fov,'FWshift',FWshift);
+opts = prepareNUFFT(mtx,np,samptraj,'goldenAngle_360','fov',fov,'FWshift',FWshift);
 
 % Load in-vivo/simulated coil sensitivity maps
-load(coilmap);
-cmap = gencmap([mtx mtx npar],nc,origcmap);
+% load(coilmap);
+% cmap = gencmap([mtx mtx npar],nc,origcmap);
+cmap = gencmap([mtx mtx npar],nc);
 
 % Sequence parameters
 [seqparam,defseq] = setseqparam(sigtype,[np npar nset],sampmode);

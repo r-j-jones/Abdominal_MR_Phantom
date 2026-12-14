@@ -121,7 +121,7 @@ end
         nufft_args = {sizeMask, [3 3], 2*sizeMask, sizeMask/2, 'table', 2^12, 'minmax:kb'};
         opts.G = Gmri(ksp, mask, 'fov', opts.fov, 'basis', {'dirac'}, 'nufft', nufft_args); % G forward
         
-        wi = abs(mri_density_comp(ksp, 'pipe','G',opts.G.arg.Gnufft)); %another choice from Greg.
+        wi = abs(ir_mri_density_comp(ksp, 'pipe','G',opts.G.arg.Gnufft)); %another choice from Greg.
         opts.wib=reshape(wi,size(kxr));
         opts.wib(opts.wib>.000020)=0;
         opts.wib=opts.wib(:);
@@ -194,7 +194,7 @@ end
         
         nufft_args = {maskSize, [3 3], 2*maskSize, maskSize/2, 'table', 2^12, 'minmax:kb'};
         G = Gmri(kspace, mask, 'fov', opts.fov, 'basis', {'rect'}, 'nufft', nufft_args);
-        wi = mri_density_comp(kspace,'voronoi','fix_edge',0,'G',G.arg.Gnufft);
+        wi = ir_mri_density_comp(kspace,'voronoi','fix_edge',0,'G',G.arg.Gnufft);
         wib = reshape(wi,size(kx));
         wib(wib>0.00005) = 0;
         wib = wib(:);
@@ -219,7 +219,7 @@ end
         
         nufft_args = {maskSize, [3 3], 2*maskSize, maskSize/2, 'table', 2^12, 'minmax:kb'};
         G = Gmri(kspace, mask, 'fov', opts.fov, 'basis', {'rect'}, 'nufft', nufft_args);
-        wi = mri_density_comp(kspace,'voronoi','fix_edge',0,'G',G.arg.Gnufft);
+        wi = ir_mri_density_comp(kspace,'voronoi','fix_edge',0,'G',G.arg.Gnufft);
         wib = reshape(wi,size(kx));
         wib(wib>0.00005) = 0;
         wib = wib(:);

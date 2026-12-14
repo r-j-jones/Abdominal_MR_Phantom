@@ -35,7 +35,7 @@ function cmap = generateCoilMap(imsize,nc,sigma,ang)
     
     function coilmap_3D()
         Z = 1:imsize(3);
-        alpha = 10;%3.4; % larger value --> coil sensitivities vary less across partitions
+        alpha = 30;%3.4; % larger value --> coil sensitivities vary less across partitions
         y = zeros(nc,imsize(3));
         zi = linspace(1,imsize(3),nc);
         for i=1:nc

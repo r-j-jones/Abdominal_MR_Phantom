@@ -1,4 +1,4 @@
-function cmap = gencmap(matsize,nc,origcmap)
+function cmap = gencmap(matsize,nc,origcmap,sigmaval)
 % Generate coil maps
 %   
 %   INPUTS:
@@ -19,7 +19,10 @@ function cmap = gencmap(matsize,nc,origcmap)
 % May 2018
 % -----------------------------------------------------------------------------------------
 
-if nargin == 2
+if nargin == 2 || isempty(origcmap)
+    if nargin<4 || isempty(sigmaval)
+        sigmaval = 4;
+    end
     % create simulated coil sensitivity maps
     cmap = generateCoilMap(matsize,nc);
 elseif nargin == 3
